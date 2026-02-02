@@ -1,0 +1,166 @@
+# 飞书需求收集机器人配置文件
+
+# 飞书应用配置
+feishu:
+  app_id: "your_app_id"  # 飞书开放平台应用ID
+  app_secret: "your_app_secret"  # 飞书开放平台应用密钥
+  verification_token: "your_verification_token"  # 事件订阅验证令牌
+  encrypt_key: "your_encrypt_key"  # 加密密钥（可选）
+
+# 多维表格配置
+bitable:
+  app_token: "your_app_token"  # 多维表格应用token
+  table_id: "your_table_id"  # 表格ID
+  table_name: "产品需求收集表"  # 表格名称
+
+# Redis配置
+redis:
+  host: "localhost"  # Redis主机
+  port: 6379  # Redis端口
+  password: ""  # Redis密码（如果有）
+  db: 0  # Redis数据库编号
+  session_timeout: 1800  # 会话超时时间（秒）
+
+# 群聊配置
+group:
+  notification_group_id: "oc_7480903097569673218"  # 战略和产品管理小分队群ID
+  at_users: []  # 需要@的用户ID列表
+
+# 服务器配置
+server:
+  host: "0.0.0.0"  # 服务器监听地址
+  port: 8000  # 服务器端口
+  debug: false  # 调试模式
+  log_level: "INFO"  # 日志级别
+
+# 业务配置
+business:
+  company_name: "轻舟智航QCraft"
+  department: "L4业务线-L4产品线-战略与产品管理"
+  product_modules:  # 产品模块定义
+    - name: "智驾"
+      description: "自动驾驶相关功能"
+      color: "blue"
+    - name: "系统"
+      description: "车辆操作系统"
+      color: "green"
+    - name: "车辆本体功能"
+      description: "车辆硬件功能"
+      color: "orange"
+    - name: "运营管理平台"
+      description: "后台管理系统"
+      color: "purple"
+    - name: "小程序"
+      description: "用户端小程序"
+      color: "red"
+    - name: "数据平台"
+      description: "数据分析平台"
+      color: "cyan"
+  
+  requirement_status:  # 需求状态定义
+    - name: "已提交"
+      color: "gray"
+    - name: "评估中"
+      color: "yellow"
+    - name: "已排期"
+      color: "blue"
+    - name: "开发中"
+      color: "orange"
+    - name: "已上线"
+      color: "green"
+    - name: "已拒绝"
+      color: "red"
+  
+  priority_levels:  # 优先级定义
+    - name: "P0-紧急"
+      color: "red"
+    - name: "P1-高"
+      color: "orange"
+    - name: "P2-中"
+      color: "yellow"
+    - name: "P3-低"
+      color: "green"
+
+# 对话配置
+conversation:
+  timeout_minutes: 30  # 对话超时时间（分钟）
+  max_retries: 3  # 最大重试次数
+  welcome_message: "👋 您好！我是产品需求收集助手，很高兴为您服务！"
+  success_message: "🎉 提交成功！您的需求已记录到产品需求库。"
+
+# 监控配置
+monitoring:
+  enabled: true  # 是否启用监控
+  metrics_port: 9090  # 监控指标端口
+  alert_rules:  # 告警规则
+    - name: "high_error_rate"
+      condition: "error_rate > 0.05"  # 错误率大于5%
+      severity: "warning"
+    - name: "slow_response"
+      condition: "response_time_p95 > 2000"  # P95响应时间大于2秒
+      severity: "warning"
+    - name: "low_activity"
+      condition: "active_sessions < 1 for 1h"  # 1小时内无活跃会话
+      severity: "info"
+
+# 数据库配置（可选，如果需要持久化存储）
+database:
+  type: "postgresql"  # 数据库类型：postgresql, mysql, sqlite
+  host: "localhost"
+  port: 5432
+  name: "requirement_bot"
+  user: "bot_user"
+  password: "your_password"
+  pool_size: 10  # 连接池大小
+
+# 外部服务配置
+external_services:
+  user_info_api: "https://open.feishu.cn/open-apis/contact/v3/users/{user_id}"  # 用户信息API
+  group_api: "https://open.feishu.cn/open-apis/im/v1/messages"  # 群消息API
+  bitable_api: "https://open.feishu.cn/open-apis/bitable/v1/apps/{app_token}/tables/{table_id}/records"  # 多维表格API
+
+# 环境特定配置
+environments:
+  development:
+    server:
+      debug: true
+      log_level: "DEBUG"
+    redis:
+      host: "localhost"
+    database:
+      name: "requirement_bot_dev"
+  
+  staging:
+    server:
+      debug: false
+      log_level: "INFO"
+    redis:
+      host: "redis-staging"
+    database:
+      name: "requirement_bot_staging"
+  
+  production:
+    server:
+      debug: false
+      log_level: "WARNING"
+    redis:
+      host: "redis-production"
+      password: "${REDIS_PASSWORD}"  # 从环境变量读取
+    database:
+      host: "db-production"
+      password: "${DB_PASSWORD}"  # 从环境变量读取
+    monitoring:
+      enabled: true
+
+# 功能开关
+feature_flags:
+  enable_group_notification: true  # 是否启用群聊通知
+  enable_bitable_sync: true  # 是否启用多维表格同步
+  enable_user_verification: true  # 是否启用用户验证
+  enable_conversation_logging: true  # 是否记录完整对话
+  enable_analytics: true  # 是否启用分析功能
+
+# 版本信息
+version: "1.0.0"
+deploy_date: "2026-02-01"
+maintainer: "洪小如 <xiaoru@qcraft.ai>"
