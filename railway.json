@@ -1,0 +1,14 @@
+{
+  "build": {
+    "nixpacksPlan": {
+      "phases": {
+        "setup": {
+          "aptPkgs": ["python3.9", "python3-pip"]
+        },
+        "install": {
+          "cmds": ["pip install -r requirements.txt"]
+        }
+      }
+    }
+  }
+}

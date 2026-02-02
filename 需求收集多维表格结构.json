@@ -1,0 +1,144 @@
+{
+  "meta": {
+    "tableName": "产品需求收集表",
+    "description": "用于存储飞书需求收集机器人收集的产品需求信息"
+  },
+  "fields": [
+    {
+      "name": "需求ID",
+      "type": "text",
+      "property": {
+        "formatter": "AutoNumber"
+      },
+      "description": "自动生成的唯一需求编号"
+    },
+    {
+      "name": "提交人",
+      "type": "user",
+      "description": "提交需求的用户"
+    },
+    {
+      "name": "提交时间",
+      "type": "datetime",
+      "property": {
+        "formatter": "DateTime"
+      },
+      "description": "需求提交的时间"
+    },
+    {
+      "name": "产品模块",
+      "type": "single_select",
+      "property": {
+        "options": [
+          {"name": "智驾", "color": "blue"},
+          {"name": "系统", "color": "green"},
+          {"name": "车辆本体功能", "color": "orange"},
+          {"name": "运营管理平台", "color": "purple"},
+          {"name": "小程序", "color": "red"},
+          {"name": "数据平台", "color": "cyan"}
+        ]
+      },
+      "description": "需求所属的产品模块"
+    },
+    {
+      "name": "需求描述",
+      "type": "text",
+      "property": {
+        "multiline": true
+      },
+      "description": "基于什么场景，需要什么类型的车辆，要解决什么问题"
+    },
+    {
+      "name": "需求价值",
+      "type": "text",
+      "property": {
+        "multiline": true
+      },
+      "description": "如果不做，对业务的影响"
+    },
+    {
+      "name": "期望上线时间",
+      "type": "datetime",
+      "property": {
+        "formatter": "Date"
+      },
+      "description": "需求期望的上线时间"
+    },
+    {
+      "name": "需求状态",
+      "type": "single_select",
+      "property": {
+        "options": [
+          {"name": "已提交", "color": "gray"},
+          {"name": "评估中", "color": "yellow"},
+          {"name": "已排期", "color": "blue"},
+          {"name": "开发中", "color": "orange"},
+          {"name": "已上线", "color": "green"},
+          {"name": "已拒绝", "color": "red"}
+        ]
+      },
+      "description": "需求当前状态",
+      "defaultValue": "已提交"
+    },
+    {
+      "name": "优先级",
+      "type": "single_select",
+      "property": {
+        "options": [
+          {"name": "P0-紧急", "color": "red"},
+          {"name": "P1-高", "color": "orange"},
+          {"name": "P2-中", "color": "yellow"},
+          {"name": "P3-低", "color": "green"}
+        ]
+      },
+      "description": "需求优先级"
+    },
+    {
+      "name": "备注",
+      "type": "text",
+      "property": {
+        "multiline": true
+      },
+      "description": "其他备注信息"
+    },
+    {
+      "name": "原始对话记录",
+      "type": "text",
+      "property": {
+        "multiline": true
+      },
+      "description": "与机器人的完整对话记录"
+    }
+  ],
+  "views": [
+    {
+      "name": "所有需求",
+      "type": "grid",
+      "description": "查看所有需求"
+    },
+    {
+      "name": "按模块分组",
+      "type": "kanban",
+      "property": {
+        "groupBy": "产品模块"
+      },
+      "description": "按产品模块分组查看"
+    },
+    {
+      "name": "按状态分组",
+      "type": "kanban",
+      "property": {
+        "groupBy": "需求状态"
+      },
+      "description": "按需求状态分组查看"
+    },
+    {
+      "name": "近期需求",
+      "type": "calendar",
+      "property": {
+        "dateField": "期望上线时间"
+      },
+      "description": "按期望上线时间查看"
+    }
+  ]
+}
